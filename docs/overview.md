@@ -1,13 +1,31 @@
-# product-catalog-listing
+# Product Catalog Listing
 
-TODO: Beschreibe in 2-3 Absätzen, wofür Redakteur:innen dieses Widget
-einsetzen und welches Ergebnis es auf der Seite erzeugt.
+Das Widget zeigt eine Auswahl von V-Codes mit Kurzbeschreibung, Kundennutzen,
+Beschreibung, technischen Daten und Hinweisen aus dem MAN-Produktkatalog. Im
+Editor werden nur die Codes gewählt; Bezeichnungen und Inhalte kommen beim
+Laden aus dem Katalog, in der Sprache der Seite. So bleibt die Seite aktuell,
+ohne dass Texte abgeschrieben werden.
+
+Bis zur direkten Anbindung an den Produktkatalog liest das Widget einen Export,
+der in der Staffbase-Mediathek liegt (Sammlung mit `meta.json` und je Code und
+Sprache einer Datei).
 
 ## Was Leser:innen sehen
 
-TODO: Was erscheint auf der veröffentlichten Seite?
+Je nach Gestaltung:
+
+- **Katalog-Browser**: links eine durchsuchbare Codeliste, rechts der Inhalt
+  des gewählten Codes. Über dem Inhalt filtern sie nach Kategorie.
+- **Aufklappliste**: eine Zeile je Code; aufgeklappt erscheint der Inhalt.
+  Suche und Kategoriefilter stehen darüber.
+
+Oben rechts wählen sie die Antriebsart (Alle, Diesel, Elektro). Der Filter
+wirkt vor Kategorie und Suche und zeigt je Code die passende Fassung des
+Katalogs. Bilder des Katalogs erscheinen noch nicht; PDF-Downloads öffnen das
+Sales Truck Portal und brauchen dort eine Anmeldung.
 
 ## Was Sie im CMS-Editor sehen
 
-TODO: Weicht die Bearbeitungsansicht davon ab? Wo muss zum Prüfen die Vorschau
-benutzt werden?
+Dasselbe wie Leser:innen, zusätzlich Hinweise auf Codes, die der Katalog nicht
+kennt. Bearbeitet wird im Vollbild-Fenster **Produktcodes**; seine Vorschau
+lädt echte Katalogdaten.

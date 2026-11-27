@@ -1,5 +1,5 @@
 /*!
- * Copyright 2026, Staffbase SE and contributors.
+ * Copyright 2026, MHP Management und IT-Beratung GmbH and contributors.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -12,28 +12,48 @@
  */
 
 import { setPublicPathFromBundle } from "@shared/public-path";
-
-// Must run before any dynamic `import()`, so that lazily loaded chunks come
-// from the CDN the bundle was served from and not from the hosting page.
+// Muss vor jedem dynamischen `import()` laufen, damit nachgeladene Teile von
+// dem Ort kommen, von dem das Bündel stammt, und nicht von der Wirtsseite.
 setPublicPathFromBundle("product-catalog-listing.js");
+
 import React from "react";
 import ReactDOM from "react-dom/client";
 
 import { BlockFactory, BlockDefinition, ExternalBlockDefinition, BaseBlock } from "widget-sdk";
-import { configurationSchema, uiSchema } from "./configuration-schema";
+import { startWidget } from "@shared/dev-mode/start-widget";
+
+import { sharedCatalogSource } from "./catalog/catalog-source";
+import { CONFIG_ATTRIBUTE, configurationSchema, uiSchema } from "./configuration-schema";
+import { isStudioPage, startListingDialog } from "./listing-dialog";
+import { parseListingConfig } from "./listing-config";
+import { CatalogListing, WIDGET_TAG } from "./view/catalog-listing";
 import icon from "../resources/product-catalog-listing.svg";
 import pkg from "../package.json";
 
-/** Attributes handled by the widget; mirrored in the configuration schema. */
-const widgetAttributes: string[] = [];
+/** Die Attribute des Widgets; gespiegelt im Konfigurationsschema und in `widgets.json`. */
+export const widgetAttributes: string[] = [CONFIG_ATTRIBUTE];
 
 const factory: BlockFactory = (BaseBlockClass, _widgetApi) => {
+  /** <product-catalog-listing catalog-listing-config="b64:…"></product-catalog-listing> */
   return class ProductCatalogListingBlock extends BaseBlockClass implements BaseBlock {
     private _root: ReactDOM.Root | null = null;
 
     public renderBlock(container: HTMLElement): void {
+      const attrs = this.parseAttributes<Record<string, unknown>>();
       this._root ??= ReactDOM.createRoot(container);
-      this._root.render(<div />);
+      this._root.render(
+        <CatalogListing
+          config={parseListingConfig(attrs[CONFIG_ATTRIBUTE])}
+          contentLanguage={this.contentLanguage}
+          source={sharedCatalogSource()}
+          editing={isStudioPage()}
+        />,
+      );
+    }
+
+    public unmountBlock(_container: HTMLElement): void {
+      this._root?.unmount();
+      this._root = null;
     }
 
     public static get observedAttributes(): string[] {
@@ -46,14 +66,14 @@ const factory: BlockFactory = (BaseBlockClass, _widgetApi) => {
   };
 };
 
-const blockDefinition: BlockDefinition = {
-  name: "product-catalog-listing",
+export const blockDefinition: BlockDefinition = {
+  name: WIDGET_TAG,
   factory: factory,
   attributes: widgetAttributes,
   blockLevel: "block",
   configurationSchema: configurationSchema,
   uiSchema: uiSchema,
-  label: "ProductCatalogListing",
+  label: "Product Catalog Listing",
   iconUrl: icon,
 };
 
@@ -63,4 +83,15 @@ const externalBlockDefinition: ExternalBlockDefinition = {
   version: pkg.version,
 };
 
-window.defineBlock(externalBlockDefinition);
+// Die Abfrage lässt das Modul in Jest laden, wo es keine Wirtsseite gibt.
+if (typeof window.defineBlock === "function") {
+  void startWidget({
+    name: WIDGET_TAG,
+    version: pkg.version,
+    register: () => {
+      window.defineBlock(externalBlockDefinition);
+      // Nur im Studio: auf der veröffentlichten Seite darf kein Beobachter laufen.
+      if (isStudioPage()) startListingDialog();
+    },
+  });
+}

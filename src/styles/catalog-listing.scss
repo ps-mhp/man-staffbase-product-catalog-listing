@@ -1,0 +1,771 @@
+/*!
+ * Copyright 2026, MHP Management und IT-Beratung GmbH and contributors.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+@use "@shared/stylings/man-tokens" as *;
+
+// Aufbau: MAN-CI wie im Konzept-Artefakt – Radius 0, Haarlinien, keine
+// Schatten, Rot voll deckend. Staffbase färbt p, h3, li und Tabellen im
+// Inhaltsbereich mit `!important` ein; was dagegen bestehen muss, steht unter
+// `man-outshine-host` bzw. mit wiederholter Klasse (`$c`).
+
+$c: ".pcl.pcl.pcl.pcl";
+$bar-height: 48px;
+$hairline: 1px solid #{man("border")};
+
+.pcl {
+  --pcl-red: #{man("red")};
+  --pcl-ink: #{man("text")};
+  --pcl-ink-strong: #{man("slate-900")};
+  --pcl-muted: #{man("text-muted")};
+  --pcl-line: #{man("border")};
+  --pcl-surface: #{man("surface")};
+  --pcl-sunken: #{man("surface-sunken")};
+  --pcl-app: #{man("surface-app")};
+
+  display: flex;
+  flex-direction: column;
+  gap: man("space-4");
+  font-family: man("font-body");
+  color: var(--pcl-ink);
+  container-type: inline-size;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pcl-red);
+    outline-offset: 2px;
+  }
+}
+
+.pcl-sr-only {
+  @include man-outshine-host {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+// --- Kopf: Überschrift und Antriebsfilter --------------------------------------
+
+.pcl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: man("space-3") man("space-5");
+}
+
+.pcl-heading {
+  @include man-outshine-host {
+    margin: 0 !important;
+    font-family: man("font-head") !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: var(--pcl-ink-strong) !important;
+  }
+}
+
+.pcl-drive-filter {
+  display: flex;
+  align-items: center;
+  gap: man("space-3");
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pcl-drive-filter__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pcl-muted);
+}
+
+.pcl-drive-filter__bar .pcl-filter {
+  gap: 2px;
+}
+
+.pcl-drive-filter__bar .pcl-filter__button {
+  height: auto;
+  padding: 8px 14px;
+  border: 0;
+  background: var(--pcl-app);
+  color: var(--pcl-ink-strong);
+  font-weight: 700;
+
+  &:hover {
+    background: var(--pcl-line);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--pcl-red);
+    color: man("white");
+    border-color: transparent;
+  }
+}
+
+// --- Waagerechte Leisten ohne Scrollbalken -------------------------------------
+
+.pcl-hscroll {
+  position: relative;
+  min-width: 0;
+}
+
+.pcl-hscroll__track {
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pcl-hscroll__arrow {
+  position: absolute;
+  top: 0;
+  bottom: 1px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 48px;
+  padding: 0 8px;
+  border: 0;
+  color: var(--pcl-ink-strong);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--pcl-red);
+  }
+}
+
+.pcl-hscroll__arrow--back {
+  left: 0;
+  justify-content: flex-start;
+  background: linear-gradient(90deg, var(--pcl-surface) 55%, transparent);
+}
+
+.pcl-hscroll__arrow--forward {
+  right: 0;
+  justify-content: flex-end;
+  background: linear-gradient(270deg, var(--pcl-surface) 55%, transparent);
+}
+
+.pcl-filter {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  min-width: 100%;
+}
+
+.pcl-filter__button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: $bar-height - 1px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--pcl-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--pcl-ink-strong);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--pcl-ink-strong);
+    border-bottom-color: var(--pcl-red);
+  }
+}
+
+.pcl-filter__count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--pcl-muted);
+}
+
+// --- Suche ----------------------------------------------------------------------
+
+.pcl-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: $bar-height;
+  padding: 0 12px;
+  background: var(--pcl-surface);
+  color: var(--pcl-muted);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    color: var(--pcl-ink-strong);
+    outline: none;
+  }
+
+  &:focus-within {
+    box-shadow: inset 0 -2px 0 var(--pcl-red);
+  }
+}
+
+// --- Bausteine -----------------------------------------------------------------
+
+.pcl-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px;
+  border: 1px solid man("border-strong");
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--pcl-ink-strong);
+  background: var(--pcl-surface);
+}
+
+.pcl-drives {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pcl-drive {
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: man("white");
+  background: man("slate-700");
+}
+
+.pcl-eyebrow {
+  @include man-outshine-host {
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--pcl-muted) !important;
+  }
+}
+
+.pcl-status {
+  @include man-outshine-host {
+    margin: 0 !important;
+    padding: man("space-4") !important;
+    font-size: 14px !important;
+    color: var(--pcl-muted) !important;
+  }
+}
+
+.pcl-status--error,
+.pcl-status--warning {
+  @include man-outshine-host {
+    background: man("warning") !important;
+    color: man("warning-ink") !important;
+  }
+}
+
+// --- Topic ---------------------------------------------------------------------
+
+.pcl-topic {
+  display: flex;
+  flex-direction: column;
+  gap: man("space-4");
+}
+
+.pcl-topic__head {
+  display: flex;
+  flex-direction: column;
+  gap: man("space-2");
+}
+
+.pcl-topic__codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.pcl-topic__title {
+  @include man-outshine-host {
+    margin: 0 !important;
+    font-family: man("font-head") !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: var(--pcl-ink-strong) !important;
+  }
+}
+
+.pcl-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.pcl-variants__button {
+  padding: 6px 12px;
+  border: 0;
+  background: var(--pcl-app);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    background: man("slate-700");
+    color: man("white");
+  }
+}
+
+.pcl-content {
+  display: flex;
+  flex-direction: column;
+  gap: man("space-5");
+}
+
+.pcl-section__heading {
+  @include man-outshine-host {
+    margin: 0 0 man("space-2") !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--pcl-muted) !important;
+  }
+}
+
+// Inhalt aus dem Katalog: eigene Spezifität statt Mixin (die Mixin-Form
+// verdoppelt nur einfache Selektoren).
+#{$c} .pcl-section__body {
+  font-size: 15px;
+  line-height: 1.55;
+
+  p,
+  li {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    color: var(--pcl-ink) !important;
+  }
+
+  > p + p,
+  li + li,
+  p + ul,
+  ul + p {
+    margin-top: man("space-2") !important;
+  }
+
+  ul {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  li {
+    position: relative;
+    padding-left: 22px !important;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.45em;
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid var(--pcl-red);
+      border-bottom: 2px solid var(--pcl-red);
+      transform: rotate(-45deg);
+    }
+  }
+
+  h4 {
+    margin: man("space-4") 0 man("space-2") !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--pcl-ink-strong) !important;
+  }
+
+  strong {
+    font-weight: 700;
+    color: var(--pcl-ink-strong);
+  }
+
+  .pcl-code {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: man("space-2") 0 !important;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 8px 12px !important;
+    border: $hairline !important;
+    text-align: left;
+    vertical-align: top;
+    background: var(--pcl-surface) !important;
+
+    p {
+      font-size: 14px !important;
+    }
+  }
+
+  th {
+    background: var(--pcl-sunken) !important;
+
+    p {
+      font-weight: 700 !important;
+      color: var(--pcl-ink-strong) !important;
+    }
+  }
+
+  caption {
+    padding-bottom: 6px;
+    text-align: left;
+    font-weight: 700;
+  }
+}
+
+#{$c} .pcl-section--short .pcl-section__body p {
+  font-size: 16px !important;
+  color: var(--pcl-ink-strong) !important;
+}
+
+#{$c} .pcl-section--notes .pcl-section__body {
+  padding: man("space-3") man("space-4");
+  background: man("info");
+
+  p,
+  li {
+    color: man("info-ink") !important;
+  }
+
+  li::before {
+    border-color: man("info-ink");
+  }
+}
+
+#{$c} .pcl-downloads {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: man("space-2");
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+#{$c} .pcl-download {
+  font-weight: 700;
+  color: var(--pcl-red) !important;
+  text-decoration: none;
+  word-break: break-all;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.pcl-download__note {
+  font-size: 12px;
+  color: var(--pcl-muted);
+}
+
+// --- Gestaltung C: Katalog-Browser ---------------------------------------------
+
+.pcl-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "search filter"
+    "list pane";
+  height: 600px;
+  border: $hairline;
+  background: var(--pcl-surface);
+}
+
+.pcl-browser--bare {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "list pane";
+}
+
+.pcl-browser__search {
+  grid-area: search;
+  border-right: $hairline;
+  border-bottom: $hairline;
+}
+
+.pcl-browser__filter {
+  grid-area: filter;
+  border-bottom: $hairline;
+}
+
+.pcl-browser__list {
+  grid-area: list;
+  overflow-y: auto;
+  border-right: $hairline;
+}
+
+#{$c} .pcl-browser__items {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+
+  > li {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    &::before {
+      content: none !important;
+    }
+  }
+}
+
+.pcl-browser__item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: $hairline;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--pcl-sunken);
+  }
+
+  &[aria-current="true"] {
+    background: var(--pcl-sunken);
+    box-shadow: inset 3px 0 0 var(--pcl-red);
+  }
+}
+
+.pcl-browser__code {
+  padding-top: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--pcl-muted);
+
+  [aria-current="true"] > & {
+    color: var(--pcl-red);
+  }
+}
+
+.pcl-browser__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--pcl-ink-strong);
+}
+
+.pcl-browser__pane {
+  grid-area: pane;
+  min-width: 0;
+  overflow-y: auto;
+  padding: man("space-5") man("space-6");
+}
+
+@container (max-width: 760px) {
+  .pcl-browser {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "search" "filter" "list" "pane";
+    height: auto;
+  }
+
+  .pcl-browser--bare {
+    grid-template-rows: auto auto;
+    grid-template-areas: "list" "pane";
+  }
+
+  .pcl-browser__search,
+  .pcl-browser__list {
+    border-right: 0;
+  }
+
+  .pcl-browser__list {
+    max-height: 280px;
+    border-bottom: $hairline;
+  }
+
+  .pcl-browser__pane {
+    padding: man("space-4");
+  }
+}
+
+// --- Gestaltung D: Aufklappliste -----------------------------------------------
+
+.pcl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: man("space-3");
+  margin-bottom: man("space-4");
+}
+
+.pcl-toolbar__search {
+  flex: 1 1 240px;
+  border: $hairline;
+}
+
+.pcl-toolbar__filter {
+  flex: 0 1 auto;
+  max-width: 100%;
+  border: $hairline;
+  background: var(--pcl-surface);
+}
+
+.pcl-accordion__list {
+  border-top: 1px solid man("border-strong");
+}
+
+.pcl-accordion__row {
+  border-bottom: $hairline;
+}
+
+.pcl-accordion__heading {
+  @include man-outshine-host {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+}
+
+.pcl-accordion__summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 24px;
+  gap: man("space-4");
+  align-items: center;
+  width: 100%;
+  padding: 14px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover .pcl-accordion__title {
+    color: var(--pcl-red);
+  }
+}
+
+.pcl-accordion__codes {
+  min-width: 64px;
+}
+
+.pcl-accordion__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pcl-ink-strong);
+}
+
+.pcl-accordion__toggle {
+  position: relative;
+  width: 16px;
+  height: 16px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 16px;
+    height: 2px;
+    background: var(--pcl-ink-strong);
+    transition: transform man("duration") man("ease");
+  }
+
+  &::after {
+    transform: rotate(90deg);
+  }
+
+  .is-open &::after {
+    transform: rotate(0);
+  }
+}
+
+.pcl-accordion__panel {
+  padding: 4px 44px man("space-5") 4px;
+}
+
+@container (max-width: 760px) {
+  .pcl-accordion__summary {
+    grid-template-columns: minmax(0, 1fr) 24px;
+
+    .pcl-accordion__codes,
+    .pcl-drives {
+      grid-column: 1 / -1;
+    }
+
+    .pcl-accordion__codes {
+      order: -1;
+    }
+  }
+
+  .pcl-accordion__panel {
+    padding: 4px 4px man("space-5");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcl * {
+    transition: none !important;
+  }
+}

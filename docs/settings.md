@@ -1,12 +1,14 @@
 # Einstellungen
 
-TODO: Liste jede Einstellung im Konfigurationsdialog auf, mit dem exakten
-Namen aus dem Dialog, was sie bewirkt, welcher Wert voreingestellt ist und —
-falls relevant — welche Werte erlaubt sind.
-
 | Einstellung | Beschreibung |
 | --- | --- |
-| _(Name)_ | _(Beschreibung)_ |
+| Produktcodes | Die V-Codes in der Reihenfolge der Seite, höchstens 200. Pflicht: ohne Code lässt sich nichts übernehmen. |
+| Gestaltung | **Katalog-Browser** (Vorgabe) oder **Aufklappliste**. |
+| Antrieb beim Öffnen | Mit welcher Antriebsart die Seite startet: Alle (Vorgabe), Diesel, Elektro. |
+| Antriebsfilter zeigen | Schaltet die Wahl der Antriebsart für Leser:innen ein (Vorgabe) oder aus. Erscheint nur, wenn die Codes mehr als eine Antriebsart abdecken. |
+| Kategoriefilter zeigen | Filter nach der obersten Kategorie der Vertriebscodestruktur. Erscheint nur bei mindestens zwei Kategorien. |
+| Suche zeigen | Suchfeld für Code, Bezeichnung und Kategorie. |
+| Überschrift | Optionaler Titel über dem Block. |
 
-TODO: Falls Einstellungen voneinander abhängen (z. B. Feld wirkt nur in einem
-bestimmten Modus), das hier ausdrücklich sagen.
+Ist der Antriebsfilter aus, gilt dauerhaft die Antriebsart aus **Antrieb beim
+Öffnen**.

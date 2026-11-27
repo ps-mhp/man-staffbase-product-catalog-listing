@@ -1,7 +1,7 @@
 {
-  "title": "product-catalog-listing",
-  "summary": "TODO: Ein Satz, was dieses Widget für Redakteure tut.",
-  "icon": "🧩",
+  "title": "Product Catalog Listing",
+  "summary": "Zeigt ausgewählte V-Codes mit Inhalten aus dem MAN-Produktkatalog, filterbar nach Antrieb, Kategorie und Stichwort.",
+  "icon": "🗂️",
   "pages": [
     { "id": "overview", "title": "Übersicht", "file": "overview.md" },
     { "id": "usage", "title": "Schritt für Schritt", "file": "usage.md" },
