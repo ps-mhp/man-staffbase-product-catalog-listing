@@ -1,0 +1,11 @@
+{
+  "name": "@man/product-catalog-listing",
+  "version": "0.0.0",
+  "description": "",
+  "author": "",
+  "license": "ISC",
+  "staffbase": {
+    "element": "product-catalog-listing",
+    "bundle": "dist/product-catalog-listing.js"
+  }
+}
