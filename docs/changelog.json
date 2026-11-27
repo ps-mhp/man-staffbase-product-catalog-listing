@@ -1,0 +1,22 @@
+{
+  "versions": [
+    {
+      "version": "0.1.0-rc.1",
+      "date": "2026-11-27",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "Lesersprache, Deeplink ins Produktportfolio, Listen-Limit"
+        },
+        {
+          "type": "feat",
+          "text": "Product Catalog Listing MVP"
+        },
+        {
+          "type": "feat",
+          "text": "scaffold product-catalog-listing widget"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Listado del catálogo de productos",
+  "summary": "Muestra los códigos V seleccionados con información del catálogo de productos de MAN, que se puede filtrar por tipo de propulsión, categoría y palabra clave.",
+  "icon": "🗂️",
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Resumen",
+      "file": "overview.md"
+    },
+    {
+      "id": "usage",
+      "title": "Paso a paso",
+      "file": "usage.md"
+    },
+    {
+      "id": "settings",
+      "title": "Configuración",
+      "file": "settings.md"
+    },
+    {
+      "id": "faq",
+      "title": "Preguntas frecuentes",
+      "file": "faq.md"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Productcatalogusvermelding",
+  "summary": "Toont geselecteerde V-codes met informatie uit de MAN-productcatalogus, te filteren op aandrijving, categorie en trefwoord.",
+  "icon": "🗂️",
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overzicht",
+      "file": "overview.md"
+    },
+    {
+      "id": "usage",
+      "title": "Stap voor stap",
+      "file": "usage.md"
+    },
+    {
+      "id": "settings",
+      "title": "Instellingen",
+      "file": "settings.md"
+    },
+    {
+      "id": "faq",
+      "title": "Veelgestelde vragen",
+      "file": "faq.md"
+    }
+  ]
+}

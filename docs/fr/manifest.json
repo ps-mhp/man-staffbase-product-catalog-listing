@@ -1,0 +1,27 @@
+{
+  "title": "Liste des produits du catalogue",
+  "summary": "Affiche les codes V sélectionnés avec des informations issues du catalogue de produits MAN, filtrables par motorisation, catégorie et mot-clé.",
+  "icon": "🗂️",
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Aperçu",
+      "file": "overview.md"
+    },
+    {
+      "id": "usage",
+      "title": "Étape par étape",
+      "file": "usage.md"
+    },
+    {
+      "id": "settings",
+      "title": "Paramètres",
+      "file": "settings.md"
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "file": "faq.md"
+    }
+  ]
+}

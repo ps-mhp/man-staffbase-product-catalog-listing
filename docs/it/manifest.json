@@ -1,0 +1,27 @@
+{
+  "title": "Elenco del catalogo prodotti",
+  "summary": "Mostra i codici V selezionati con i contenuti tratti dal catalogo prodotti MAN, filtrabili per tipo di motore, categoria e parola chiave.",
+  "icon": "🗂️",
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Panoramica",
+      "file": "overview.md"
+    },
+    {
+      "id": "usage",
+      "title": "Passo dopo passo",
+      "file": "usage.md"
+    },
+    {
+      "id": "settings",
+      "title": "Impostazioni",
+      "file": "settings.md"
+    },
+    {
+      "id": "faq",
+      "title": "Domande frequenti",
+      "file": "faq.md"
+    }
+  ]
+}
