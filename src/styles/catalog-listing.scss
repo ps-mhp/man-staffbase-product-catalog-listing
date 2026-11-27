@@ -589,9 +589,23 @@ $hairline: 1px solid #{man("border")};
 }
 
 .pcl-browser__list {
+  display: flex;
+  flex-direction: column;
   grid-area: list;
-  overflow-y: auto;
+  min-height: 0;
   border-right: $hairline;
+}
+
+.pcl-browser__codes {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+// Kopf der Liste auf schmalem Platz (`CodeToggle`); daneben steht die Liste
+// immer offen und der Kopf fehlt.
+.pcl-browser__toggle {
+  display: none;
 }
 
 #{$c} .pcl-browser__items {
@@ -677,8 +691,52 @@ $hairline: 1px solid #{man("border")};
   }
 
   .pcl-browser__list {
-    max-height: 280px;
     border-bottom: $hairline;
+  }
+
+  // Die Liste klappt wie ein Dropdown: zu zeigt nur der Kopf den gewählten
+  // Code, auf die Liste, wie sie ist; eine Auswahl klappt wieder zu
+  // (Vorgabe 27.11.2026).
+  .pcl-browser__toggle {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    background: var(--pcl-surface);
+    box-shadow: inset 3px 0 0 var(--pcl-red);
+    text-align: left;
+    cursor: pointer;
+
+    .pcl-browser__code {
+      padding-top: 0;
+      color: var(--pcl-red);
+    }
+
+    .pcl-browser__title--wide {
+      grid-column: 1 / 3;
+    }
+  }
+
+  .pcl-browser__chevron {
+    color: var(--pcl-muted);
+    transition: transform 0.15s ease;
+  }
+
+  .pcl-browser__toggle[aria-expanded="true"] .pcl-browser__chevron {
+    transform: rotate(180deg);
+  }
+
+  .pcl-browser__codes {
+    display: none;
+    max-height: 360px;
+    border-top: $hairline;
+  }
+
+  .pcl-browser__list.is-open .pcl-browser__codes {
+    display: block;
   }
 
   .pcl-browser__pane {

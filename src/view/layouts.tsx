@@ -20,7 +20,7 @@
  *   Kategoriefilter in einer Leiste darüber, gleich hoch.
  */
 
-import React, { useEffect, useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 
 import type { CatalogSource } from "../catalog/catalog-source";
 import type { ListingItem } from "../catalog/listing-model";
@@ -85,37 +85,96 @@ const Empty = ({ labels }: { labels: Labels }): React.ReactElement => (
   </p>
 );
 
+const ToggleChevron = (): React.ReactElement => (
+  <svg className="pcl-browser__chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <path d="M3 7l6 6 6-6" stroke="currentColor" strokeWidth="2" />
+  </svg>
+);
+
+interface CodeToggleProps {
+  current: ListingItem | undefined;
+  labels: Labels;
+  open: boolean;
+  controls: string;
+  onToggle: () => void;
+}
+
+/**
+ * Nur auf schmalem Platz sichtbar (Stylesheet, `@container`): der gewählte
+ * Code als Kopf der Liste. Er klappt die Liste, wie sie ist, auf und zu —
+ * kein `select` (Vorgabe 27.11.2026).
+ */
+function CodeToggle({ current, labels, open, controls, onToggle }: CodeToggleProps): React.ReactElement {
+  return (
+    <button type="button" className="pcl-browser__toggle" aria-expanded={open} aria-controls={controls} onClick={onToggle}>
+      {current === undefined ? (
+        <span className="pcl-browser__title pcl-browser__title--wide">{labels.codes}</span>
+      ) : (
+        <>
+          <span className="pcl-sr-only">{`${labels.codes}: `}</span>
+          <span className="pcl-browser__code">{current.vcode}</span>
+          <span className="pcl-browser__title">{current.title}</span>
+        </>
+      )}
+      <ToggleChevron />
+    </button>
+  );
+}
+
 export function BrowserLayout(props: LayoutProps): React.ReactElement {
   const { visible, labels } = props;
   const [selected, setSelected] = useState<string | null>(null);
+  // Nur auf schmalem Platz wirksam; daneben steht die Liste immer offen.
+  const [listOpen, setListOpen] = useState(false);
+  const listId = useId();
+  const listRef = useRef<HTMLDivElement>(null);
   const current = visible.find((item) => item.vcode === selected) ?? visible[0];
   const hasBar = props.showSearch || props.categories.length > 0;
+
+  const choose = (vcode: string): void => {
+    setSelected(vcode);
+    setListOpen(false);
+  };
+  const closeOnEscape = (event: React.KeyboardEvent): void => {
+    if (event.key !== "Escape" || !listOpen) return;
+    setListOpen(false);
+    listRef.current?.querySelector<HTMLElement>(".pcl-browser__toggle")?.focus();
+  };
 
   return (
     <div className={`pcl-browser${hasBar ? "" : " pcl-browser--bare"}`} data-testid="pcl-browser">
       {hasBar && (props.showSearch ? <SearchBox {...props} className="pcl-browser__search" /> : <div className="pcl-browser__search" />)}
       {hasBar && <CategoryBar {...props} className="pcl-browser__filter" />}
-      <nav className="pcl-browser__list" aria-label={labels.codes}>
-        {visible.length === 0 ? (
-          <Empty labels={labels} />
-        ) : (
-          <ul className="pcl-browser__items">
-            {visible.map((item) => (
-              <li key={item.vcode}>
-                <button
-                  type="button"
-                  aria-current={item === current ? "true" : undefined}
-                  className="pcl-browser__item"
-                  onClick={() => setSelected(item.vcode)}
-                >
-                  <span className="pcl-browser__code">{item.vcode}</span>
-                  <span className="pcl-browser__title">{item.title}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </nav>
+      <div className={`pcl-browser__list${listOpen ? " is-open" : ""}`} onKeyDown={closeOnEscape} ref={listRef}>
+        <CodeToggle
+          current={current}
+          labels={labels}
+          open={listOpen}
+          controls={listId}
+          onToggle={() => setListOpen((open) => !open)}
+        />
+        <nav id={listId} className="pcl-browser__codes" aria-label={labels.codes}>
+          {visible.length === 0 ? (
+            <Empty labels={labels} />
+          ) : (
+            <ul className="pcl-browser__items">
+              {visible.map((item) => (
+                <li key={item.vcode}>
+                  <button
+                    type="button"
+                    aria-current={item === current ? "true" : undefined}
+                    className="pcl-browser__item"
+                    onClick={() => choose(item.vcode)}
+                  >
+                    <span className="pcl-browser__code">{item.vcode}</span>
+                    <span className="pcl-browser__title">{item.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </nav>
+      </div>
       <div className="pcl-browser__pane">
         {current !== undefined && <TopicPanel key={current.vcode} item={current} source={props.source} labels={labels} />}
       </div>

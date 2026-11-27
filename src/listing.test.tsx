@@ -147,6 +147,43 @@ describe("CatalogListing – Katalog-Browser", () => {
   });
 });
 
+describe("CatalogListing – Katalog-Browser auf schmalem Platz", () => {
+  it("klappt die Codeliste wie ein Dropdown auf und nach der Auswahl wieder zu", async () => {
+    render(<CatalogListing config={config()} contentLanguage="de_DE" source={fakeSource()} />);
+    await screen.findByRole("navigation", { name: "V-Codes" });
+    // Auf breitem Platz per Stylesheet ausgeblendet; jsdom kennt kein `@container`.
+    const toggle = document.querySelector<HTMLElement>(".pcl-browser__toggle")!;
+    expect(toggle.textContent).toBe("V-Codes: 0TST1Testgetriebe");
+    const list = toggle.parentElement!;
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", screen.getByRole("navigation", { name: "V-Codes" }).id);
+    expect(list).not.toHaveClass("is-open");
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(list).toHaveClass("is-open");
+
+    fireEvent.click(within(screen.getByRole("navigation", { name: "V-Codes" })).getByRole("button", { name: /0TST2/ }));
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(list).not.toHaveClass("is-open");
+    expect(toggle.textContent).toContain("0TST2Testsperre");
+  });
+
+  it("schließt die offene Liste mit Escape und gibt dem Kopf den Fokus", async () => {
+    render(<CatalogListing config={config()} contentLanguage="de_DE" source={fakeSource()} />);
+    await screen.findByRole("navigation", { name: "V-Codes" });
+    // Auf breitem Platz per Stylesheet ausgeblendet; jsdom kennt kein `@container`.
+    const toggle = document.querySelector<HTMLElement>(".pcl-browser__toggle")!;
+    expect(toggle.textContent).toBe("V-Codes: 0TST1Testgetriebe");
+    fireEvent.click(toggle);
+    const item = within(screen.getByRole("navigation", { name: "V-Codes" })).getByRole("button", { name: /0TST3/ });
+    item.focus();
+    fireEvent.keyDown(item, { key: "Escape" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(document.activeElement).toBe(toggle);
+  });
+});
+
 describe("CatalogListing – Sprache und Deeplink", () => {
   afterEach(() => mockUserLocales.mockReset().mockResolvedValue([]));
 
