@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.1.0-rc.2",
+      "date": "2026-11-27",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "Codeliste im Katalog-Browser auf schmalem Platz als Klappliste"
+        }
+      ]
+    },
+    {
       "version": "0.1.0-rc.1",
       "date": "2026-11-27",
       "entries": [
