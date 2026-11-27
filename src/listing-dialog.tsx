@@ -48,6 +48,7 @@ const SETTING_NAMES: [keyof ListingConfig, string][] = [
   ["showCategoryFilter", "Kategoriefilter"],
   ["showSearch", "Suche"],
   ["heading", "Überschrift"],
+  ["listLimit", "Sichtbare Einträge"],
 ];
 
 /** Was sich gegenüber dem übernommenen Stand geändert hat, etwa „Codes und Gestaltung geändert“. */

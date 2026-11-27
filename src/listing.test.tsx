@@ -26,6 +26,9 @@ import { listingChangesStatus, validateListing } from "./listing-dialog";
 import { DEFAULT_CONFIG, ListingConfig, codesFromText, parseListingConfig, serializeListingConfig } from "./listing-config";
 import { CatalogListing } from "./view/catalog-listing";
 
+const mockUserLocales = jest.fn(async (): Promise<string[]> => []);
+jest.mock("@shared/staffbase/posts", () => ({ userLocales: () => mockUserLocales() }));
+
 function fakeSource(overrides: Partial<CatalogSource> = {}): CatalogSource & { loadTopic: jest.Mock } {
   return {
     loadIndex: jest.fn(async () => parseCatalogMeta(META)),
@@ -69,7 +72,8 @@ describe("listing config", () => {
   it("falls back to defaults", () => {
     expect(parseListingConfig(undefined)).toEqual(DEFAULT_CONFIG);
     expect(parseListingConfig("{kaputt")).toEqual(DEFAULT_CONFIG);
-    expect(parseListingConfig('{"layout":"x","drive":"gas","codes":"0TST1"}')).toEqual(DEFAULT_CONFIG);
+    expect(parseListingConfig('{"layout":"x","drive":"gas","codes":"0TST1","listLimit":-3}')).toEqual(DEFAULT_CONFIG);
+    expect(parseListingConfig('{"listLimit":500}').listLimit).toBe(50);
   });
 
   it("reads pasted lists", () => {
@@ -143,7 +147,42 @@ describe("CatalogListing – Katalog-Browser", () => {
   });
 });
 
+describe("CatalogListing – Sprache und Deeplink", () => {
+  afterEach(() => mockUserLocales.mockReset().mockResolvedValue([]));
+
+  it("prefers the reader's app language over the content language", async () => {
+    mockUserLocales.mockResolvedValue(["de_DE"]);
+    render(<CatalogListing config={config()} contentLanguage="en_GB" source={fakeSource()} />);
+    expect(await screen.findByRole("button", { name: /0TST1.*Testgetriebe/ })).toBeTruthy();
+    expect(screen.getByRole("searchbox", { name: "Codes durchsuchen" })).toBeTruthy();
+  });
+
+  it("links every topic to the product portfolio at the same place", async () => {
+    render(<CatalogListing config={config()} contentLanguage="de_DE" source={fakeSource()} />);
+    const link = await screen.findByRole("link", { name: "Im Produktportfolio öffnen" });
+    expect(link.getAttribute("href")).toBe(
+      "https://topicpilot-stp.man.eu/tpmtb1/resources/tenants/salestruckportal/webclient/#/topic/fd7783088343afbb0aca00185c30fbb6_3_de_DE",
+    );
+    expect(link.closest(".pcl-topic__bar")).not.toBeNull();
+  });
+});
+
 describe("CatalogListing – Aufklappliste", () => {
+  it("shows the configured number of entries, then reveals the rest", async () => {
+    render(<CatalogListing config={config({ layout: "accordion", listLimit: 2 })} contentLanguage="de_DE" source={fakeSource()} />);
+    const more = await screen.findByRole("button", { name: "Weiteren Eintrag einblenden" });
+    expect(screen.queryByRole("button", { name: /0TST3/ })).toBeNull();
+    fireEvent.click(more);
+    expect(screen.getByRole("button", { name: /0TST3/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Weniger Einträge anzeigen" })).toBeTruthy();
+  });
+
+  it("shows all entries with limit 0", async () => {
+    render(<CatalogListing config={config({ layout: "accordion", listLimit: 0 })} contentLanguage="de_DE" source={fakeSource()} />);
+    expect(await screen.findByRole("button", { name: /0TST3/ })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /einblenden/ })).toBeNull();
+  });
+
   it("loads a topic only when its row opens", async () => {
     const source = fakeSource();
     render(<CatalogListing config={config({ layout: "accordion", heading: "Ausstattung" })} contentLanguage="de_DE" source={source} />);

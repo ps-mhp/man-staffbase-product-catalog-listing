@@ -43,6 +43,8 @@ export interface ListingConfig {
   showSearch: boolean;
   /** Überschrift über dem Block; leer: keine. */
   heading: string;
+  /** Aufklappliste: so viele Einträge, dann „Weitere n einblenden“; 0 zeigt alle. */
+  listLimit: number;
 }
 
 export const DEFAULT_CONFIG: ListingConfig = {
@@ -53,7 +55,17 @@ export const DEFAULT_CONFIG: ListingConfig = {
   showCategoryFilter: true,
   showSearch: true,
   heading: "",
+  listLimit: 5,
 };
+
+/** Größte einstellbare Zahl sichtbarer Einträge; mehr ist „alle“ (0). */
+export const MAX_LIST_LIMIT = 50;
+
+/** Gespeicherte Zahl sichtbarer Einträge; Unbrauchbares wird zur Vorgabe, 0 heißt „alle“. */
+export function clampListLimit(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return DEFAULT_CONFIG.listLimit;
+  return Math.min(Math.floor(value), MAX_LIST_LIMIT);
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -86,6 +98,7 @@ function configOf(value: Record<string, unknown>): ListingConfig {
     showCategoryFilter: bool(value.showCategoryFilter, DEFAULT_CONFIG.showCategoryFilter),
     showSearch: bool(value.showSearch, DEFAULT_CONFIG.showSearch),
     heading: typeof value.heading === "string" ? value.heading : "",
+    listLimit: clampListLimit(value.listLimit),
   };
 }
 

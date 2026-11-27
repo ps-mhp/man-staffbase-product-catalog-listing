@@ -34,7 +34,7 @@ import { useConfigShell } from "@man/config-ui/shell/shell-context";
 
 import type { CatalogIndex } from "../catalog/catalog-index";
 import { DriveFilter, buildListing, entriesInLocale } from "../catalog/listing-model";
-import { ListingConfig, ListingLayout, MAX_CODES, cleanCodes, codesFromText } from "../listing-config";
+import { ListingConfig, ListingLayout, MAX_CODES, MAX_LIST_LIMIT, clampListLimit, cleanCodes, codesFromText } from "../listing-config";
 import { variantLabel } from "../view/topic-panel";
 
 /** Sprache, in der das Fenster Bezeichnungen zeigt; die Seite selbst nimmt ihre eigene. */
@@ -223,6 +223,20 @@ export function SettingsForm({ value, onChange, detailed }: Omit<PartProps, "ind
       <SwitchRow label="Antriebsfilter zeigen" checked={value.showDriveFilter} onCheckedChange={(on) => set("showDriveFilter", on)} />
       <SwitchRow label="Kategoriefilter zeigen" checked={value.showCategoryFilter} onCheckedChange={(on) => set("showCategoryFilter", on)} />
       <SwitchRow label="Suche zeigen" checked={value.showSearch} onCheckedChange={(on) => set("showSearch", on)} />
+      {value.layout === "accordion" && (
+        <Field
+          label="Sichtbare Einträge"
+          hint={detailed ? `Danach „Weitere n Einträge einblenden“. 0 zeigt alle, höchstens ${MAX_LIST_LIMIT}.` : undefined}
+        >
+          <Input
+            type="number"
+            min={0}
+            max={MAX_LIST_LIMIT}
+            value={String(value.listLimit)}
+            onChange={(event) => set("listLimit", clampListLimit(Number.parseInt(event.target.value, 10)))}
+          />
+        </Field>
+      )}
       <Field label="Überschrift" hint={detailed ? "Optional, steht über dem Block." : undefined}>
         <Input type="text" value={value.heading} placeholder="z. B. Branchenspezifische Ausstattungen" onChange={(event) => set("heading", event.target.value)} />
       </Field>

@@ -33,6 +33,9 @@ export interface Labels {
   scrollForward: string;
   portalLogin: string;
   variant: string;
+  portfolio: string;
+  showMore: (hidden: number) => string;
+  showLess: string;
 }
 
 const DE: Labels = {
@@ -50,6 +53,9 @@ const DE: Labels = {
   scrollForward: "Weiterblättern",
   portalLogin: "Anmeldung im Sales Truck Portal nötig",
   variant: "Fassung",
+  portfolio: "Im Produktportfolio öffnen",
+  showMore: (hidden) => (hidden === 1 ? "Weiteren Eintrag einblenden" : `Weitere ${hidden} Einträge einblenden`),
+  showLess: "Weniger Einträge anzeigen",
 };
 
 const EN: Labels = {
@@ -67,6 +73,9 @@ const EN: Labels = {
   scrollForward: "Scroll forward",
   portalLogin: "Requires Sales Truck Portal login",
   variant: "Version",
+  portfolio: "Open in product portfolio",
+  showMore: (hidden) => (hidden === 1 ? "Show 1 more entry" : `Show ${hidden} more entries`),
+  showLess: "Show fewer entries",
 };
 
 export function labelsFor(contentLanguage: string | undefined): Labels {

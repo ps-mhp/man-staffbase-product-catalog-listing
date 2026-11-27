@@ -42,6 +42,8 @@ export interface CatalogEntry {
   title: string;
   /** Kennung des Topics über Sprachen hinweg. */
   ioId: string;
+  /** Kennung dieser Fassung im Portal: `<ioId>_<Version>_<locale>`; leer, wenn unbrauchbar. */
+  topicId: string;
   drives: Drive[];
   /** Name der Antriebsart in der Sprache des Topics, je Antriebsart. */
   driveLabels: Partial<Record<Drive, string>>;
@@ -106,6 +108,7 @@ function entryOf(raw: unknown): CatalogEntry | null {
     fileName,
     title: str(raw.topicName),
     ioId: str(raw.ioId),
+    topicId: /^[0-9a-f]{32}_\d+_[a-z]{2}_[A-Z]{2}$/.test(str(raw.topicId)) ? str(raw.topicId) : "",
     ...drivesOf(raw.antriebskonzept),
     category: categoryOf(raw.vertriebscodestruktur),
   };
@@ -121,4 +124,12 @@ export function parseCatalogMeta(raw: unknown): CatalogIndex {
     byCode.set(entry.vcode, [...(byCode.get(entry.vcode) ?? []), entry]);
   }
   return { byCode, codes: [...byCode.keys()].sort() };
+}
+
+/** Startadresse der Topics im Sales Truck Portal (Produktportfolio). */
+export const PORTFOLIO_TOPIC_URL = "https://topicpilot-stp.man.eu/tpmtb1/resources/tenants/salestruckportal/webclient/#/topic/";
+
+/** Deeplink auf diese Fassung im Produktportfolio; `null` ohne gültige Kennung. */
+export function portfolioUrl(entry: Pick<CatalogEntry, "topicId">): string | null {
+  return entry.topicId === "" ? null : `${PORTFOLIO_TOPIC_URL}${entry.topicId}`;
 }

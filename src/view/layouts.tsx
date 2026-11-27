@@ -38,6 +38,8 @@ export interface LayoutProps {
   category: string;
   onCategoryChange: (category: string) => void;
   showSearch: boolean;
+  /** Aufklappliste: sichtbare Einträge vor „Weitere n einblenden“; 0 zeigt alle. */
+  listLimit: number;
 }
 
 const SearchIcon = (): React.ReactElement => (
@@ -154,6 +156,10 @@ function AccordionRow({ item, open, onToggle, ...props }: LayoutProps & { item: 
 export function AccordionLayout(props: LayoutProps): React.ReactElement {
   const { visible, labels } = props;
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const [expanded, setExpanded] = useState(false);
+  const limit = props.listLimit;
+  const hidden = limit > 0 && visible.length > limit ? visible.length - limit : 0;
+  const shown = expanded || hidden === 0 ? visible : visible.slice(0, limit);
   // Eine Suche klappt ihren einzigen Treffer auf, statt ihn zu verstecken.
   const onlyMatch = visible.length === 1 ? visible[0].vcode : null;
   useEffect(() => {
@@ -178,10 +184,15 @@ export function AccordionLayout(props: LayoutProps): React.ReactElement {
       )}
       <div className="pcl-accordion__list">
         {visible.length === 0 && <Empty labels={labels} />}
-        {visible.map((item) => (
+        {shown.map((item) => (
           <AccordionRow key={item.vcode} {...props} item={item} open={open.has(item.vcode)} onToggle={() => toggle(item.vcode)} />
         ))}
       </div>
+      {hidden > 0 && (
+        <button type="button" className="pcl-more" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
+          {expanded ? labels.showLess : labels.showMore(hidden)}
+        </button>
+      )}
     </div>
   );
 }

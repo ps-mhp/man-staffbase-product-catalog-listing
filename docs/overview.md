@@ -3,7 +3,7 @@
 Das Widget zeigt eine Auswahl von V-Codes mit Kurzbeschreibung, Kundennutzen,
 Beschreibung, technischen Daten und Hinweisen aus dem MAN-Produktkatalog. Im
 Editor werden nur die Codes gewählt; Bezeichnungen und Inhalte kommen beim
-Laden aus dem Katalog, in der Sprache der Seite. So bleibt die Seite aktuell,
+Laden aus dem Katalog. So bleibt die Seite aktuell,
 ohne dass Texte abgeschrieben werden.
 
 Bis zur direkten Anbindung an den Produktkatalog liest das Widget einen Export,
@@ -17,7 +17,12 @@ Je nach Gestaltung:
 - **Katalog-Browser**: links eine durchsuchbare Codeliste, rechts der Inhalt
   des gewählten Codes. Über dem Inhalt filtern sie nach Kategorie.
 - **Aufklappliste**: eine Zeile je Code; aufgeklappt erscheint der Inhalt.
-  Suche und Kategoriefilter stehen darüber.
+  Suche und Kategoriefilter stehen darüber. Nach den ersten Einträgen
+  (Vorgabe 5) blendet **Weitere n Einträge einblenden** den Rest ein.
+
+Die Inhalte erscheinen in der Sprache, die Leser:innen in der App eingestellt
+haben. Über jedem Inhalt steht rechts immer der Link **Im Produktportfolio
+öffnen**; er führt zum selben Topic im Sales Truck Portal (Anmeldung nötig).
 
 Oben rechts wählen sie die Antriebsart (Alle, Diesel, Elektro). Der Filter
 wirkt vor Kategorie und Suche und zeigt je Code die passende Fassung des

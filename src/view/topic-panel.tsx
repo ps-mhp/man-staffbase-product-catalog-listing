@@ -20,7 +20,7 @@
 
 import React, { useState } from "react";
 
-import type { CatalogEntry } from "../catalog/catalog-index";
+import { CatalogEntry, portfolioUrl } from "../catalog/catalog-index";
 import type { CatalogSource } from "../catalog/catalog-source";
 import type { ListingItem } from "../catalog/listing-model";
 import type { Topic } from "../catalog/topic-parser";
@@ -106,21 +106,34 @@ export function TopicPanel({ item, source, labels, showHeader = true }: TopicPan
           <h3 className="pcl-topic__title">{entry?.title || item.title}</h3>
         </header>
       )}
-      {item.variants.length > 1 && (
-        <div className="pcl-variants" role="group" aria-label={labels.variant}>
-          {item.variants.map((variant, index) => (
-            <button
-              key={variant.fileName}
-              type="button"
-              className="pcl-variants__button"
-              aria-pressed={variant === entry}
-              onClick={() => setVariantIndex(index)}
-            >
-              {variantLabel(variant)}
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Immer dieselbe Leiste: links ggf. die Fassungen, rechts der Deeplink. */}
+      <div className="pcl-topic__bar">
+        {item.variants.length > 1 ? (
+          <div className="pcl-variants" role="group" aria-label={labels.variant}>
+            {item.variants.map((variant, index) => (
+              <button
+                key={variant.fileName}
+                type="button"
+                className="pcl-variants__button"
+                aria-pressed={variant === entry}
+                onClick={() => setVariantIndex(index)}
+              >
+                {variantLabel(variant)}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span />
+        )}
+        {entry !== undefined && portfolioUrl(entry) !== null && (
+          <a className="pcl-portfolio" href={portfolioUrl(entry) ?? undefined} target="_blank" rel="noopener noreferrer">
+            {labels.portfolio}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M5 2H2v10h10V9M8 2h4v4M12 2L6 8" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </a>
+        )}
+      </div>
       {state?.status === "loading" && <p className="pcl-status">{labels.loading}</p>}
       {state?.status === "error" && (
         <p className="pcl-status pcl-status--error" role="alert">

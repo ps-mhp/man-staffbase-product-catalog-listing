@@ -23,7 +23,7 @@ const path = (...parts: string[]) => [{ nodeIds: [], path: ["Vertriebscodestrukt
 export const META = {
   source: "Testkatalog",
   topics: [
-    { file: "xml/0TST1_de_DE_Testgetriebe.xml", vcode: "0TST1", locale: "de_DE", topicName: "Testgetriebe", ioId: "a1", antriebskonzept: diesel(), vertriebscodestruktur: path("Getriebe", "Automatik") },
+    { file: "xml/0TST1_de_DE_Testgetriebe.xml", vcode: "0TST1", locale: "de_DE", topicName: "Testgetriebe", ioId: "a1", topicId: "fd7783088343afbb0aca00185c30fbb6_3_de_DE", antriebskonzept: diesel(), vertriebscodestruktur: path("Getriebe", "Automatik") },
     { file: "xml/0TST1_en_GB_Test_gearbox.xml", vcode: "0TST1", locale: "en_GB", topicName: "Test gearbox", ioId: "a1", antriebskonzept: diesel(), vertriebscodestruktur: path("Gearbox", "Automatic") },
     { file: "xml/0TST2_de_DE_Testsperre__Elektro.xml", vcode: "0TST2", locale: "de_DE", topicName: "Testsperre", ioId: "b1", antriebskonzept: electric(), vertriebscodestruktur: path("Achsen") },
     { file: "xml/0TST2_de_DE_Testsperre__Diesel.xml", vcode: "0TST2", locale: "de_DE", topicName: "Testsperre", ioId: "b2", antriebskonzept: diesel(), vertriebscodestruktur: path("Achsen") },

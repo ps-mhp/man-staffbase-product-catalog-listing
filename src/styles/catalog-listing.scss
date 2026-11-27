@@ -12,6 +12,7 @@
  */
 
 @use "@shared/stylings/man-tokens" as *;
+@use "@shared/stylings/man-craft" as *;
 
 // Aufbau: MAN-CI wie im Konzept-Artefakt – Radius 0, Haarlinien, keine
 // Schatten, Rot voll deckend. Staffbase färbt p, h3, li und Tabellen im
@@ -245,13 +246,21 @@ $hairline: 1px solid #{man("border")};
 
 // --- Bausteine -----------------------------------------------------------------
 
-.pcl-chip {
+// Code und Antriebsart als Marken gleicher Höhe: feste Höhe, Rand bei beiden.
+.pcl-chip,
+.pcl-drive {
   display: inline-flex;
   align-items: center;
-  padding: 4px 7px;
+  height: 24px;
+  padding: 0 8px;
   border: 1px solid man("border-strong");
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pcl-chip {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   color: var(--pcl-ink-strong);
@@ -265,9 +274,7 @@ $hairline: 1px solid #{man("border")};
 }
 
 .pcl-drive {
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 700;
+  border-color: man("slate-700");
   color: man("white");
   background: man("slate-700");
 }
@@ -330,6 +337,36 @@ $hairline: 1px solid #{man("border")};
     line-height: 1.25 !important;
     color: var(--pcl-ink-strong) !important;
   }
+}
+
+// Leiste über dem Inhalt: links die Fassungen, rechts immer der Deeplink.
+.pcl-topic__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: man("space-2") man("space-4");
+}
+
+#{$c} .pcl-portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pcl-red) !important;
+  text-decoration: none !important;
+
+  &:hover {
+    text-decoration: underline !important;
+  }
+}
+
+.pcl-more {
+  @include man-button("s", "secondary", $important: true);
+  display: flex !important;
+  margin: man("space-4") auto 0 !important;
 }
 
 .pcl-variants {

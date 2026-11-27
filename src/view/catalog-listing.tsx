@@ -30,6 +30,7 @@ import css from "../styles/catalog-listing.scss";
 import { FilterBar, FilterOption } from "./hscroll";
 import { AccordionLayout, BrowserLayout, LayoutProps } from "./layouts";
 import { useCatalogIndex } from "./use-catalog";
+import { useReaderLanguage } from "./use-reader-language";
 
 export const WIDGET_TAG = "product-catalog-listing";
 
@@ -95,6 +96,7 @@ function ReadyListing({ config, contentLanguage, source, editing, index, labels 
     category: activeCategory,
     onCategoryChange: setCategory,
     showSearch: config.showSearch,
+    listLimit: config.listLimit,
   };
   const driveFilter: FilterOption[] = [
     { id: ALL, label: labels.all },
@@ -135,20 +137,24 @@ function ReadyListing({ config, contentLanguage, source, editing, index, labels 
 
 export function CatalogListing(props: CatalogListingProps): React.ReactElement {
   const liveCss = useHotStyle(css, WIDGET_TAG, "styles/catalog-listing.scss");
-  const labels = labelsFor(props.contentLanguage);
+  const language = useReaderLanguage(props.contentLanguage);
+  const labels = labelsFor(language ?? props.contentLanguage);
   const state = useCatalogIndex(props.source);
+  const ready = state.status === "ready" && language !== undefined;
 
   return (
     <div className="pcl" data-testid="pcl">
       <style>{liveCss}</style>
-      {state.status === "loading" && <p className="pcl-status">{labels.loading}</p>}
+      {(state.status === "loading" || (state.status === "ready" && !ready)) && <p className="pcl-status">{labels.loading}</p>}
       {state.status === "error" && (
         <p className="pcl-status pcl-status--error" role="alert">
           {labels.loadError}
         </p>
       )}
       {/* Neu aufgesetzt, wenn die Redaktion den Start-Antrieb ändert: sonst bliebe die Vorschau beim alten. */}
-      {state.status === "ready" && <ReadyListing key={props.config.drive} {...props} index={state.value} labels={labels} />}
+      {state.status === "ready" && ready && (
+        <ReadyListing key={props.config.drive} {...props} contentLanguage={language} index={state.value} labels={labels} />
+      )}
     </div>
   );
 }

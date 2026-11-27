@@ -29,7 +29,7 @@ import { sharedCatalogSource } from "../catalog/catalog-source";
 import type { ListingConfig } from "../listing-config";
 import { CatalogListing } from "../view/catalog-listing";
 import { useCatalogIndex } from "../view/use-catalog";
-import { AddCodes, CodeDetails, CodeSidebar, EDITOR_LANGUAGE, SettingsForm } from "./editor-parts";
+import { AddCodes, CodeDetails, CodeSidebar, SettingsForm } from "./editor-parts";
 
 export interface ListingEditorProps {
   value: ListingConfig;
@@ -51,7 +51,7 @@ export function ListingEditor({ value, onChange }: ListingEditorProps): React.Re
       sidebar={<CodeSidebar {...parts} selected={current} onSelect={setSelected} />}
       preview={
         <div className="px-8 py-6" data-testid="catalog-listing-preview">
-          <CatalogListing config={value} contentLanguage={EDITOR_LANGUAGE} source={source} editing />
+          <CatalogListing config={value} source={source} editing />
         </div>
       }
       inspector={
